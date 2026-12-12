@@ -3,727 +3,853 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>YouTuber Life v10</title>
+<title>YouTube Clicker v2.1</title>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#0d0e12;color:#fff;font-family:Segoe UI,Arial,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-.hud{background:#181b22;padding:7px 10px;border-bottom:1px solid #2c313d;display:flex;flex-direction:column;gap:4px;font-size:12px}
-.hud-row{display:flex;justify-content:space-between;align-items:center}
-.badge{background:#232732;padding:3px 7px;border-radius:6px;border:1px solid #353b4a}
-.b-m{color:#4ade80;font-weight:bold}
-.b-s{color:#f87171;font-weight:bold}
-.b-e{color:#facc15;font-weight:bold}
-.tabs{display:flex;background:#13151a;border-bottom:1px solid #2c313d}
-.tab{flex:1;padding:8px 1px;text-align:center;font-size:10px;font-weight:bold;color:#8a93a6;border-bottom:2px solid transparent}
-.tab.act{color:#fff;border-bottom-color:#ef4444;background:#1e222b}
-.scr{display:none;flex-direction:column;flex-grow:1;padding:8px;overflow-y:auto;gap:7px}
-.scr.act{display:flex}
-canvas{width:100%;border-radius:10px;border:1px solid #2e3442;background:#090a0d;display:block}
-.btn{border:none;border-radius:8px;padding:10px;font-weight:bold;font-size:12px;color:#fff;cursor:pointer}
-.btn:active{transform:scale(0.97)}
-.btn-b{background:#2563eb}.btn-g{background:#16a34a}.btn-r{background:#dc2626}.btn-p{background:#9333ea}
-.btn:disabled{background:#2d313d;color:#6b7280}
-.card{background:#181b22;border:1px solid #2a2f3d;border-radius:9px;padding:8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
-select,input{background:#222630;color:#fff;border:1px solid #3b4254;padding:6px;border-radius:6px;font-size:12px;width:100%}
-.bar{height:12px;background:#222630;border-radius:6px;overflow:hidden;border:1px solid #373e50}
-.fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#60a5fa);transition:width 0.1s}
-.chat{height:110px;overflow-y:auto;background:#111318;border-radius:7px;padding:6px;display:flex;flex-direction:column;gap:4px;font-size:11px;border:1px solid #262b38}
-.don-al{background:#f59e0b;color:#000;font-weight:bold;padding:5px 8px;border-radius:7px;font-size:11px;text-align:center;display:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.v-card{display:flex;gap:8px;background:#1e222b;padding:7px;border-radius:8px;border:1px solid #2f3545;align-items:center}
-.thumb{width:54px;height:36px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.hater{background:rgba(220,38,38,0.2);border:1px solid #ef4444;padding:3px 6px;border-radius:5px;display:flex;justify-content:space-between;align-items:center}
-.ban{background:#dc2626;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;font-weight:bold}
-.lb-row{display:flex;justify-content:space-between;padding:5px 7px;background:#222630;border-radius:5px;font-size:11px}
-.lb-me{background:#1e3a8a;border:1px solid #60a5fa;font-weight:bold}
-.plaques{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.plq{font-size:10px;padding:2px 6px;border-radius:4px;background:#262b38;color:#6b7280}
-.plq.on{background:#fef08a;color:#000;font-weight:bold}
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a22;
+    --card-border: #2a2a36;
+    --red: #ff0033;
+    --red-dark: #cc0029;
+    --blue: #2ea6ff;
+    --green: #00d26a;
+    --gold: #ffb800;
+    --purple: #9b51e0;
+    --text: #ffffff;
+    --muted: #8e8e9e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 84px; overflow-x: hidden; }
+  
+  /* Header */
+  .header { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; background: #14141a; border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 50; }
+  .header h1 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .badge-ver { background: var(--red); font-size: 11px; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+  .reset-btn { background: #252530; border: 1px solid #353545; color: var(--muted); font-size: 11px; padding: 5px 9px; border-radius: 8px; cursor: pointer; }
+  .reset-btn:active { transform: scale(0.95); }
+
+  /* Stats Bar */
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 14px 6px; }
+  .stat-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 8px; text-align: center; overflow: hidden; }
+  .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .stat-val { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .val-subs { color: #ff4d6d; }
+  .val-money { color: var(--green); }
+  .val-boost { color: var(--blue); }
+
+  /* Goal */
+  .goal-box { margin: 8px 14px; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 12px; }
+  .goal-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; font-weight: 600; }
+  .goal-bar { height: 8px; background: #262632; border-radius: 99px; overflow: hidden; }
+  .goal-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); width: 0%; transition: width 0.3s; }
+
+  /* Trend Banner */
+  .trend-box { margin: 8px 14px; background: linear-gradient(90deg, #2a183b, #1d2238); border: 1px solid #492c69; border-radius: 12px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .trend-tag { background: var(--gold); color: #000; font-weight: 800; font-size: 10px; padding: 3px 7px; border-radius: 6px; }
+
+  /* Tabs */
+  .tab-content { display: none; padding: 8px 14px; }
+  .tab-content.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+
+  /* Webcam Overlay inside Studio */
+  .studio-stage { position: relative; background: #13131a; border: 1px solid #282834; border-radius: 14px; padding: 14px; margin-bottom: 12px; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+  .webcam-box { position: absolute; top: 10px; right: 10px; width: 88px; height: 68px; border-radius: 10px; background: #1e1e28; border: 2px solid #3a3a4c; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5); transition: all 0.2s; z-index: 5; }
+  .webcam-box.active-cam { border-color: var(--red); box-shadow: 0 0 14px rgba(255,0,51,0.4); }
+  .webcam-rec { position: absolute; top: 4px; left: 6px; font-size: 8px; font-weight: 800; color: var(--red); display: flex; align-items: center; gap: 3px; }
+  .rec-dot { width: 5px; height: 5px; background: var(--red); border-radius: 50%; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .webcam-face { font-size: 28px; line-height: 1; margin-top: 4px; transition: transform 0.1s; }
+  .webcam-gear { font-size: 9px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+  .webcam-locked { font-size: 10px; color: var(--muted); text-align: center; padding: 4px; }
+
+  /* Format Toggle */
+  .format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .fmt-btn { background: #14141b; border: 1.5px solid var(--card-border); border-radius: 12px; padding: 10px; text-align: left; color: var(--text); cursor: pointer; }
+  .fmt-btn.active { border-color: var(--red); background: rgba(255, 0, 51, 0.08); }
+  .fmt-name { font-size: 13px; font-weight: 700; display: block; }
+  .fmt-sub { font-size: 10px; color: var(--muted); }
+
+  /* Genre Grid */
+  .genre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .genre-btn { background: #14141b; border: 1.5px solid var(--card-border); border-radius: 10px; padding: 9px 10px; color: var(--text); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .genre-btn.active { border-color: var(--gold); background: rgba(255, 184, 0, 0.08); }
+
+  /* Big Shoot Button */
+  .shoot-btn { width: 136px; height: 136px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ff2a55, var(--red-dark)); border: 5px solid rgba(255,255,255,0.12); color: #fff; font-weight: 800; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; box-shadow: 0 8px 24px rgba(255,0,51,0.35); transition: transform 0.07s; margin: 12px 0 6px; }
+  .shoot-btn:active { transform: scale(0.93); }
+  .shoot-icon { font-size: 32px; }
+
+  /* Action Buttons */
+  .btn { width: 100%; padding: 12px; border-radius: 12px; border: none; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 0.15s, transform 0.08s; }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-green { background: var(--green); color: #051b0e; }
+  .btn-blue { background: var(--blue); color: #041929; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-gold { background: var(--gold); color: #1f1600; }
+
+  /* Upgrade Items */
+  .upg-item { display: flex; justify-content: space-between; align-items: center; background: #14141b; border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; gap: 10px; }
+  .upg-info h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .upg-info p { font-size: 11px; color: var(--muted); }
+  .upg-buy { background: #242432; border: 1px solid #38384d; color: #fff; padding: 8px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; min-width: 86px; text-align: center; cursor: pointer; }
+  .upg-buy.can-afford { background: var(--green); color: #041f10; border-color: var(--green); }
+  .upg-buy:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Bottom Nav */
+  .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #14141a; border-top: 1px solid var(--card-border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0 12px; z-index: 60; }
+  .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  .nav-btn.active { color: var(--text); }
+  .nav-icon { font-size: 20px; }
+
+  /* Toast */
+  .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #252533; border: 1px solid #44445a; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 12px; font-weight: 600; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.25s; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+  .toast.show { opacity: 1; }
+
+  /* Stream Minigame Modal */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; width: 100%; max-width: 380px; padding: 16px; text-align: center; }
+  .game-area { width: 100%; height: 200px; background: #101016; border: 1px solid #2c2c3a; border-radius: 12px; margin: 12px 0; position: relative; overflow: hidden; }
+  .target { position: absolute; width: 42px; height: 42px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; }
+  .runner-player { position: absolute; bottom: 16px; left: 32px; font-size: 28px; transition: bottom 0.15s; }
+  .runner-obs { position: absolute; bottom: 16px; right: -30px; font-size: 24px; }
+  .goal-keeper { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-size: 30px; transition: left 0.2s; }
+  .ball { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 26px; cursor: pointer; transition: all 0.25s; }
 </style>
 </head>
 <body>
 
-<div class="hud">
-  <div class="hud-row">
-    <span class="badge b-m">💵 <span id="hMoney">25</span> $</span>
-    <span class="badge b-s">👥 <span id="hSubs">0</span></span>
-    <span class="badge b-e">⚡ <span id="hEn">100</span>%</span>
+<div class="header">
+  <h1>▶️ YouTube Clicker <span class="badge-ver">v2.1</span></h1>
+  <button class="reset-btn" onclick="resetProgress()">Сброс</button>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-box">
+    <div class="stat-label">Подписчики</div>
+    <div class="stat-val val-subs" id="ui-subs">0</div>
   </div>
-  <div class="hud-row" style="font-size:10px;color:#a0a8b8">
-    <span id="hTime">🕒 09:00</span>
-    <span id="hHouse">🏠 Хрущёвка</span>
-    <span id="hCar">🚶 Пешком</span>
-    <span id="hSeason">🌸 Весна</span>
+  <div class="stat-box">
+    <div class="stat-label">Баланс</div>
+    <div class="stat-val val-money" id="ui-money">$0</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-label">Буст видео</div>
+    <div class="stat-val val-boost" id="ui-boost">x1.00</div>
   </div>
 </div>
 
-<div class="tabs">
-  <div class="tab act" id="tRoom" onclick="go('room')">🏠 Хата</div>
-  <div class="tab" id="tEdit" onclick="go('edit')">🎬 Монтаж</div>
-  <div class="tab" id="tStream" onclick="go('stream')">🔴 Стрим</div>
-  <div class="tab" id="tYt" onclick="go('yt')">▶️ Канал</div>
-  <div class="tab" id="tTop" onclick="go('top')">🏆 Топ</div>
-  <div class="tab" id="tBiz" onclick="go('biz')">💼 Шоп</div>
+<div class="goal-box">
+  <div class="goal-top">
+    <span>Цель: Обогнать MrBeast (340M)</span>
+    <span id="ui-goal-pct">0.00%</span>
+  </div>
+  <div class="goal-bar"><div class="goal-fill" id="ui-goal-fill"></div></div>
 </div>
 
-<!-- 1. ХАТА -->
-<div class="scr act" id="sRoom">
-  <canvas id="cRoom" width="340" height="205"></canvas>
-  <div class="grid2">
-    <button class="btn btn-b" onclick="go('edit')">🖥️ За ПК</button>
-    <button class="btn btn-p" onclick="walkSleep()">😴 Спать</button>
-  </div>
+<div class="trend-box">
+  <span id="ui-trend-text">🔥 Тренд: Шутеры</span>
+  <span class="trend-tag">x3 НАГРАДА</span>
+</div>
+
+<!-- TAB 1: STUDIO -->
+<div id="tab-studio" class="tab-content active">
   <div class="card">
-    <div style="font-size:11px;font-weight:bold;color:#facc15">🏆 КНОПКИ YOUTUBE (висят на стене в хате):</div>
-    <div class="plaques" id="plqBox"></div>
-  </div>
-  <div class="card">
-    <div style="font-size:11px;font-weight:bold;color:#60a5fa;margin-bottom:5px">🚗 АВТОСАЛОН (буст к подписчикам):</div>
-    <div id="carList" style="display:flex;flex-direction:column;gap:4px"></div>
-  </div>
-  <div class="card">
-    <div style="font-size:11px;font-weight:bold;color:#c084fc;margin-bottom:5px">🏢 НЕДВИЖИМОСТЬ:</div>
-    <div id="houseList" style="display:flex;flex-direction:column;gap:4px"></div>
-  </div>
-</div>
+    <div class="card-title">
+      <span>🎬 Монтаж и Выпуск</span>
+      <span style="font-size:11px; color:var(--muted);" id="ui-webcam-bonus-tag">Вебка: не куплена</span>
+    </div>
 
-<!-- 2. МОНТАЖ -->
-<div class="scr" id="sEdit">
-  <div class="row">
-    <span style="font-size:11px;white-space:nowrap">🎥 Игра:</span>
-    <select id="gameSel"></select>
-  </div>
-  <canvas id="cEdit" width="340" height="165"></canvas>
-  <div class="bar"><div class="fill" id="pBar"></div></div>
-  <button class="btn btn-b" id="cutBtn" onclick="doCut()">✂️ СМОНТИРОВАТЬ КАДР (0%)</button>
-  <div style="font-size:10px;color:#8a93a6;text-align:center">Вебка справа сверху реагирует на твои клики!</div>
-</div>
+    <div class="format-grid">
+      <button class="fmt-btn active" id="fmt-long" onclick="setFormat('long')">
+        <span class="fmt-name">📹 Длинное видео</span>
+        <span class="fmt-sub">10 кликов • Стабильный доход</span>
+      </button>
+      <button class="fmt-btn" id="fmt-shorts" onclick="setFormat('shorts')">
+        <span class="fmt-name">📱 YouTube Shorts</span>
+        <span class="fmt-sub">3 клика • Шанс на залёт</span>
+      </button>
+    </div>
 
-<!-- 3. СТРИМ -->
-<div class="scr" id="sStream">
-  <div class="row">
-    <span style="font-size:11px;white-space:nowrap">🎮 Стримим:</span>
-    <select id="stGameSel"></select>
-  </div>
-  <div class="don-al" id="donAl"></div>
-  <canvas id="cStream" width="340" height="145" onclick="jumpRunner()"></canvas>
-  <div class="row">
-    <button class="btn btn-r" id="stBtn" style="flex:1" onclick="toggleStream()">🔴 НАЧАТЬ СТРИМ</button>
-    <button class="btn btn-b" style="padding:10px 8px;font-size:11px" onclick="sayChat()">💬 Чат</button>
-    <button class="btn btn-p" id="modBtn" style="padding:10px 8px;font-size:11px" onclick="hireMod()">🛡️ Модер (150$)</button>
-  </div>
-  <div class="chat" id="stChat"><div style="color:#666">Выбери игру и нажми «Начать стрим»!</div></div>
-</div>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Выберите жанр ролика:</div>
+    <div class="genre-grid">
+      <button class="genre-btn active" id="g-shooter" onclick="setGenre('shooter')">🔫 Шутеры</button>
+      <button class="genre-btn" id="g-racing" onclick="setGenre('racing')">🏎️ Гонки</button>
+      <button class="genre-btn" id="g-parkour" onclick="setGenre('parkour')">🏃 Паркур</button>
+      <button class="genre-btn" id="g-football" onclick="setGenre('football')">⚽ Футбол</button>
+    </div>
 
-<!-- 4. КАНАЛ -->
-<div class="scr" id="sYt">
-  <div class="card row">
-    <div style="display:flex;align-items:center;gap:8px">
-      <div id="chAva" style="width:40px;height:40px;border-radius:50%;background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #facc15">😎</div>
-      <div>
-        <div id="chName" style="font-weight:bold;font-size:14px">ProGamer_RU</div>
-        <div style="font-size:11px;color:#9ca3af">Подписчики: <b id="ytSubs" style="color:#fff">0</b></div>
+    <div class="studio-stage">
+      <!-- WEBCAM WIDGET -->
+      <div class="webcam-box" id="webcam-widget">
+        <div class="webcam-locked" id="webcam-locked-view">📷 Вебка<br>не куплена</div>
+        <div id="webcam-active-view" style="display:none; width:100%; text-align:center;">
+          <div class="webcam-rec"><span class="rec-dot"></span>REC</div>
+          <div class="webcam-face" id="webcam-emoji">😐</div>
+          <div class="webcam-gear" id="webcam-lvl-label">720p HD</div>
+        </div>
       </div>
-    </div>
-    <button class="btn btn-b" style="padding:6px 9px;font-size:11px" onclick="editProfile()">✏️ Ник</button>
-  </div>
-  <div style="font-size:11px;font-weight:bold;color:#9ca3af">МОИ ВИДЕО:</div>
-  <div id="vList" style="display:flex;flex-direction:column;gap:5px;max-height:150px;overflow-y:auto"></div>
-  <div style="font-size:11px;font-weight:bold;color:#9ca3af">КОММЕНТАРИИ:</div>
-  <div class="chat" id="ytChat"></div>
-</div>
 
-<!-- 5. ТАБЛИЦЫ ЛИДЕРОВ -->
-<div class="scr" id="sTop">
-  <div class="card">
-    <div style="font-size:12px;font-weight:bold;color:#facc15;margin-bottom:6px">🌍 МИРОВОЙ ТОП ЮТУБЕРОВ (США и Россия):</div>
-    <div id="worldTop" style="display:flex;flex-direction:column;gap:4px;max-height:190px;overflow-y:auto"></div>
+      <button class="shoot-btn" onclick="clickShoot()">
+        <span class="shoot-icon">🎥</span>
+        <span id="ui-shoot-text">СНЯТЬ (0/10)</span>
+      </button>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="ui-est-reward">Прогноз: +10 сабов • +$5</div>
+    </div>
   </div>
+
   <div class="card">
-    <div style="font-size:12px;font-weight:bold;color:#4ade80;margin-bottom:6px">🎮 РЕЙТИНГ ИГРОКОВ (онлайн-лига):</div>
-    <div id="playerTop" style="display:flex;flex-direction:column;gap:4px;max-height:175px;overflow-y:auto"></div>
+    <div class="card-title">🎮 Прямой эфир (Стрим)</div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:10px;" id="ui-stream-desc">
+      Запусти стрим по выбранному жанру, пройди мини-игру и получи бонус к подписчикам и временный буст!
+    </p>
+    <button class="btn btn-green" id="btn-stream" onclick="startStream()">🔴 Начать стрим (Мини-игра)</button>
   </div>
 </div>
 
-<!-- 6. ШОП И ПИАР -->
-<div class="scr" id="sBiz">
+<!-- TAB 2: TELEGRAM -->
+<div id="tab-tg" class="tab-content">
   <div class="card">
-    <div style="font-size:11px;font-weight:bold;color:#facc15;margin-bottom:5px">📣 ПИАР КАНАЛА:</div>
-    <div id="prList" style="display:flex;flex-direction:column;gap:4px"></div>
-  </div>
-  <div class="card">
-    <div style="font-size:11px;font-weight:bold;color:#60a5fa;margin-bottom:5px">🎮 МАГАЗИН ИГР (22 игры):</div>
-    <div id="shopList" style="display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto"></div>
-  </div>
-  <div class="card">
-    <div style="font-size:11px;font-weight:bold;color:#c084fc;margin-bottom:5px">🛋️ МЕБЕЛЬ В ХАТУ:</div>
-    <div id="furnList" style="display:flex;flex-direction:column;gap:4px"></div>
-  </div>
-  <div class="card">
-    <div style="font-size:11px;font-weight:bold;color:#4ade80;margin-bottom:5px">👕 СВОЙ БРЕНД (МЕРЧ):</div>
-    <div class="row">
-      <input id="merchInp" placeholder="Название бренда..." maxlength="14">
-      <button class="btn btn-g" style="padding:6px 9px;font-size:11px;white-space:nowrap" id="merchBtn" onclick="buyMerch()">Открыть (400$)</button>
+    <div class="card-title">
+      <span>✈️ Твой Telegram-канал</span>
+      <span style="color:var(--blue); font-size:13px;" id="ui-tg-subs">0 сабов в ТГ</span>
     </div>
-    <div id="merchStat" style="font-size:10px;color:#9ca3af;margin-top:4px">Бренд не открыт</div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:12px;" id="ui-tg-bonus-info">
+      Аудитория в ТГ даёт постоянный бонус к просмотрам на YouTube: <b>+0.0%</b>
+    </p>
+    <button class="btn btn-blue" style="margin-bottom:8px;" onclick="recordCircle()">
+      🔵 Записать кружочек (Бесплатно)
+    </button>
+    <button class="btn btn-purple" id="btn-giveaway" onclick="runGiveaway()">
+      🎁 Розыгрыш ($500) — Буст x1.35 на 3 видео
+    </button>
+    <div style="font-size:11px; color:var(--gold); margin-top:8px; text-align:center;" id="ui-giveaway-status"></div>
   </div>
-  <button class="btn btn-r" style="font-size:11px;padding:7px" onclick="resetSave()">🗑️ Сбросить сохранение</button>
+</div>
+
+<!-- TAB 3: UPGRADES -->
+<div id="tab-shop" class="tab-content">
+  <div class="card">
+    <div class="card-title">📷 Веб-камера и Оборудование</div>
+    <div id="list-gear"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🛋️ Мебель и Студия (<span id="ui-furn-count">0/10</span>)</div>
+    <div id="list-furniture"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📢 Пиар канала</div>
+    <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+      Даёт прибавку к множителю видео. Открывается после покупки всей мебели (10/10), максимум 20 уровень.
+    </p>
+    <div id="list-pr"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <button class="nav-btn active" onclick="switchTab('studio', this)">
+    <span class="nav-icon">🎬</span>Студия
+  </button>
+  <button class="nav-btn" onclick="switchTab('tg', this)">
+    <span class="nav-icon">✈️</span>ТГ-канал
+  </button>
+  <button class="nav-btn" onclick="switchTab('shop', this)">
+    <span class="nav-icon">🛒</span>Прокачка
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- STREAM MODAL -->
+<div class="modal" id="stream-modal">
+  <div class="modal-box">
+    <h3 id="sm-title" style="font-size:16px; margin-bottom:4px;">Стрим</h3>
+    <p id="sm-hint" style="font-size:12px; color:var(--muted);">Набирай очки!</p>
+    <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-top:8px;">
+      <span id="sm-score">Очки: 0</span>
+      <span id="sm-time" style="color:var(--gold);">Осталось: 8с</span>
+    </div>
+    <div class="game-area" id="sm-area"></div>
+  </div>
 </div>
 
 <script>
-const SAVE_KEY = 'yt_sim_v10';
+  const GOAL_SUBS = 340000000; // 340M MrBeast
 
-let money = 25, subs = 0, energy = 100, prog = 0;
-let minutes = 540, day = 1, seasonIdx = 0;
-const seasons = ['🌸 Весна', '☀️ Лето', '🍂 Осень', '❄️ Зима'];
-let chName = 'ProGamer_RU', chEmoji = '😎';
-const emojis = ['😎','🤖','🦊','👾','🐱','🔥','👑','🐸'];
+  const GENRES = {
+    shooter: { name: 'Шутеры', icon: '🔫' },
+    racing:  { name: 'Гонки', icon: '🏎️' },
+    parkour: { name: 'Паркур', icon: '🏃' },
+    football:{ name: 'Футбол', icon: '⚽' }
+  };
 
-let prMult = 1, merchOwned = false, merchName = '', hasMod = false;
-let currentHouse = 0, currentCar = 0;
+  const TRENDS = [
+    { genre: 'shooter', text: '🔥 Тренд: Новый сезон в CS2 (Шутеры)' },
+    { genre: 'racing',  text: '🔥 Тренд: Хайп вокруг GTA VI (Гонки)' },
+    { genre: 'parkour', text: '🔥 Тренд: Челлендж Only Up (Паркур)' },
+    { genre: 'football',text: '🔥 Тренд: Финал Лиги Чемпионов (Футбол)' }
+  ];
 
-const houses = [
-  {id:0, name:'🏠 Хрущёвка', cost:0, mult:1.0, wall:'#2c354d', floor:'#6e472b'},
-  {id:1, name:'🏢 Студия', cost:400, mult:1.6, wall:'#1e3a5f', floor:'#475569'},
-  {id:2, name:'🌇 Пентхаус', cost:1500, mult:2.8, wall:'#3b0764', floor:'#1e1b4b'},
-  {id:3, name:'🏰 Особняк', cost:5000, mult:5.0, wall:'#78350f', floor:'#451a03'}
-];
+  const WEBCAM_TIERS = [
+    { name: 'Нет вебки', res: '', bonus: 0, cost: 0 },
+    { name: 'Дешёвая вебка 720p', res: '720p HD', bonus: 0.25, cost: 150 },
+    { name: 'Logitech StreamCam 1080p', res: '1080p 60fps', bonus: 0.60, cost: 2500 },
+    { name: 'Sony Alpha 4K + Кольцевой свет', res: '4K HDR', bonus: 1.20, cost: 45000 },
+    { name: 'Кинокамера RED 8K + Студийный свет', res: '8K PRO', bonus: 2.50, cost: 850000 }
+  ];
 
-const cars = [
-  {id:0, name:'🚶 Пешком', cost:0, mult:1.0, col:'#64748b'},
-  {id:1, name:'🚗 ВАЗ-2107', cost:180, mult:1.2, col:'#ef4444'},
-  {id:2, name:'🚙 BMW M5', cost:800, mult:1.6, col:'#2563eb'},
-  {id:3, name:'🏎️ Lamborghini', cost:2500, mult:2.3, col:'#facc15'},
-  {id:4, name:'🚀 Bugatti Chiron', cost:8000, mult:3.5, col:'#a855f7'}
-];
+  const GEAR_ITEMS = [
+    { id: 'mic', name: 'Студийный микрофон', desc: '+30% к доходу и сабам за уровень', baseCost: 80, mult: 1.65, max: 25 },
+    { id: 'pc',  name: 'Мощный ПК для монтажа', desc: '+45% к доходу и сабам за уровень', baseCost: 220, mult: 1.75, max: 25 },
+    { id: 'edit',name: 'Профессиональный монтажёр', desc: '+60% к доходу и сабам за уровень', baseCost: 1200, mult: 1.85, max: 20 }
+  ];
 
-let games = [
-  {id:'parkour', name:'🌋 Roblox: Лава Паркур', owned:true, cost:0, mult:1.0, col:'#ea580c'},
-  {id:'brook', name:'🏡 Roblox: Брукхейвен', owned:true, cost:0, mult:1.2, col:'#38bdf8'},
-  {id:'brawl', name:'🔫 Brawl Stars', owned:false, cost:50, mult:1.5, col:'#eab308'},
-  {id:'standoff', name:'🎯 Standoff 2', owned:false, cost:90, mult:1.8, col:'#f97316'},
-  {id:'mc', name:'⛏️ Minecraft Шахта', owned:false, cost:140, mult:2.2, col:'#22c55e'},
-  {id:'among', name:'🚀 Among Us', owned:false, cost:200, mult:2.6, col:'#ef4444'},
-  {id:'fn', name:'🪂 Fortnite', owned:false, cost:280, mult:3.1, col:'#8b5cf6'},
-  {id:'cs2', name:'💣 Counter-Strike 2', owned:false, cost:380, mult:3.6, col:'#d97706'},
-  {id:'wbox', name:'🌍 WorldBox: Симулятор Бога', owned:false, cost:500, mult:4.2, col:'#10b981'},
-  {id:'fnaf', name:'🐻 FNAF Хоррор', owned:false, cost:650, mult:4.9, col:'#7f1d1d'},
-  {id:'poppy', name:'🧸 Poppy Playtime', owned:false, cost:850, mult:5.7, col:'#2563eb'},
-  {id:'gta5', name:'🚔 GTA V RP', owned:false, cost:1100, mult:6.6, col:'#16a34a'},
-  {id:'fc26', name:'⚽ FC 26 Футбол', owned:false, cost:1400, mult:7.6, col:'#059669'},
-  {id:'dota2', name:'⚔️ Dota 2', owned:false, cost:1800, mult:8.8, col:'#b91c1c'},
-  {id:'rust', name:'🪓 Rust Выживание', owned:false, cost:2300, mult:10.2, col:'#9a3412'},
-  {id:'valorant', name:'🔥 Valorant', owned:false, cost:2900, mult:11.8, col:'#e11d48'},
-  {id:'genshin', name:'✨ Genshin Impact', owned:false, cost:3600, mult:13.5, col:'#6366f1'},
-  {id:'beamng', name:'💥 BeamNG Drive Краш-тест', owned:false, cost:4500, mult:15.5, col:'#475569'},
-  {id:'apex', name:'🛡️ Apex Legends', owned:false, cost:5600, mult:18.0, col:'#dc2626'},
-  {id:'cyber', name:'🦾 Cyberpunk 2077', owned:false, cost:7000, mult:21.0, col:'#eab308'},
-  {id:'rdr2', name:'🤠 Red Dead Redemption 2', owned:false, cost:9000, mult:25.0, col:'#991b1b'},
-  {id:'gta6', name:'🌴 GTA VI (Эксклюзив)', owned:false, cost:15000, mult:35.0, col:'#ec4899'}
-];
+  const FURNITURE_NAMES = [
+    'Игровое кресло', 'Неоновая подсветка', 'Акустический поролон', 'Второй монитор',
+    'Кронштейн и поп-фильтр', 'Полка с фигурками', 'Диван для гостей', 'Зелёный хромакей',
+    'Кондиционер в студию', 'Кнопка YouTube на стену'
+  ];
 
-let furn = [
-  {id:'neon', name:'💡 Неоновая подсветка', cost:40, owned:false},
-  {id:'chair', name:'💺 Геймерское кресло', cost:100, owned:false},
-  {id:'rug', name:'🟥 Ковёр и плакаты', cost:200, owned:false},
-  {id:'tv', name:'📺 Плазма на стену', cost:400, owned:false}
-];
+  let state = {
+    subs: 0,
+    money: 0,
+    format: 'long',
+    genre: 'shooter',
+    clicks: 0,
+    trendIdx: 0,
+    webcamLvl: 0,
+    gear: { mic: 0, pc: 0, edit: 0 },
+    furniture: Array(10).fill(false),
+    prLvl: 0,
+    tgSubs: 0,
+    giveawayVideosLeft: 0,
+    streamCooldown: 0,
+    streamTempBoost: 0
+  };
 
-let prOptions = [
-  {name:'📱 Спам в комментах', cost:25, boost:0.6, subs:12},
-  {name:'📢 Пост в паблике', cost:85, boost:1.8, subs:60},
-  {name:'🤝 Коллаба с блогером', cost:250, boost:4.5, subs:350},
-  {name:'🚀 Таргет на весь Ютуб', cost:700, boost:12.0, subs:1800}
-];
-
-const famousYoutubers = [
-  {name:'🇺🇸 MrBeast', subs:340000000},
-  {name:'🇸🇪 PewDiePie', subs:111000000},
-  {name:'🇷🇺 Влад А4', subs:72000000},
-  {name:'🇺🇸 IShowSpeed', subs:35000000},
-  {name:'🇺🇸 Markiplier', subs:37000000},
-  {name:'🇺🇸 Dream', subs:32000000},
-  {name:'🇷🇺 Мармок (Marmok)', subs:18500000},
-  {name:'🇷🇺 Куплинов (Kuplinov)', subs:17200000},
-  {name:'🇷🇺 Владус', subs:14800000},
-  {name:'🇷🇺 Компот', subs:15500000},
-  {name:'🇷🇺 Поззи', subs:12400000},
-  {name:'🇷🇺 Братишкин', subs:4200000},
-  {name:'🇷🇺 Бустер', subs:4100000},
-  {name:'🇷🇺 Эдисон Перец', subs:16800000}
-];
-
-let onlineRivals = [
-  {name:'Саня_Роблокс2026', subs:450},
-  {name:'Kira_Queen_YT', subs:2800},
-  {name:'Димон_БравлПро', subs:14500},
-  {name:'Alex_USA_Gamer', subs:85000},
-  {name:'Тёма_Стример', subs:420000},
-  {name:'DarkLord_777', subs:1900000},
-  {name:'Маша_ТопБлогер', subs:8500000},
-  {name:'Mr_Legend_2026', subs:28000000}
-];
-
-let videos = [], ytComments = [];
-const ruNicks = ['Саня_Про','Димон_777','Катя_Мур','Влад_Роблокс','Артёмка_GG','Макс_Геймер','Лиза_Топ','Кирилл_2026','Даня_Кинг','Настя_Лайк','Тёма_Бравл','Егор_КридФан'];
-const ruTexts = ['Первый! Жду сердечко ❤️','Топ ролик, лайк не глядя!','Подписался, снимай ещё!','Ахаха крутой момент 😂','Купи новую игру, будет пушка','Кто из 2026? Жмите лайк!','Лучший канал на ютубе 🔥','Го стрим прямо сейчас!'];
-const haterNicks = ['Хейтер_228','Тролль_Про','Злой_Школьник','Бот_Спамер','Токсик_99'];
-const haterTexts = ['Отписка! Скучный стрим 👎','Фу, нуб играть не умеешь!','Кринж полный, выключай!','Спам-ссылка: читы бесплатно!'];
-const donTexts = ['На развитие канала бро!','Топ стрим, привет из Москвы!','Купи себе крутую тачку 😂','Затащи катку, красава!','Держи донат на новый ПК!','Ты лучший ютубер!'];
-
-function fmt(n){
-  if(n>=1000000) return (n/1000000).toFixed(1)+'M';
-  if(n>=1000) return (n/1000).toFixed(1)+'K';
-  return Math.floor(n);
-}
-
-function saveGame(){
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({
-      money, subs, energy, minutes, day, seasonIdx, chName, chEmoji,
-      prMult, merchOwned, merchName, hasMod, currentHouse, currentCar,
-      gamesOwned: games.map(g=>g.owned),
-      furnOwned: furn.map(f=>f.owned),
-      prCosts: prOptions.map(p=>p.cost),
-      videos: videos.slice(0,15), ytComments: ytComments.slice(0,15)
-    }));
-  } catch(e){}
-}
-
-function loadGame(){
-  try {
-    let raw = localStorage.getItem(SAVE_KEY);
-    if(!raw) return;
-    let d = JSON.parse(raw);
-    money = d.money ?? 25; subs = d.subs ?? 0; energy = d.energy ?? 100;
-    minutes = d.minutes ?? 540; day = d.day ?? 1; seasonIdx = d.seasonIdx ?? 0;
-    chName = d.chName ?? 'ProGamer_RU'; chEmoji = d.chEmoji ?? '😎';
-    prMult = d.prMult ?? 1; merchOwned = d.merchOwned ?? false; merchName = d.merchName ?? '';
-    hasMod = d.hasMod ?? false; currentHouse = d.currentHouse ?? 0; currentCar = d.currentCar ?? 0;
-    if(d.gamesOwned) d.gamesOwned.forEach((v,i)=>{ if(games[i]) games[i].owned = v; });
-    if(d.furnOwned) d.furnOwned.forEach((v,i)=>{ if(furn[i]) furn[i].owned = v; });
-    if(d.prCosts) d.prCosts.forEach((v,i)=>{ if(prOptions[i]) prOptions[i].cost = v; });
-    if(d.videos) videos = d.videos;
-    if(d.ytComments) ytComments = d.ytComments;
-  } catch(e){}
-}
-
-function resetSave(){
-  if(confirm('Сбросить весь прогресс и начать заново?')){ localStorage.removeItem(SAVE_KEY); location.reload(); }
-}
-
-loadGame();
-
-function go(t){
-  ['room','edit','stream','yt','top','biz'].forEach(k=>{
-    document.getElementById('s'+k[0].toUpperCase()+k.slice(1)).classList.toggle('act', k===t);
-    document.getElementById('t'+k[0].toUpperCase()+k.slice(1)).classList.toggle('act', k===t);
-  });
-  if(t!=='stream' && streaming) toggleStream();
-  if(t==='top') renderLeaderboards();
-}
-
-function editProfile(){
-  let n = prompt('Название канала:', chName);
-  if(n && n.trim()) chName = n.trim().slice(0,16);
-  chEmoji = emojis[(emojis.indexOf(chEmoji)+1)%emojis.length];
-  document.getElementById('chName').innerText = chName;
-  document.getElementById('chAva').innerText = chEmoji;
-  saveGame();
-}
-
-// --- 1. ХАТА И КНОПКИ ЮТУБА ---
-const cRoom = document.getElementById('cRoom'), ctxR = cRoom.getContext('2d');
-let px = 170, py = 155, tx = 170, ty = 155, sleeping = false;
-let wParts = Array.from({length:22}, ()=>({x:Math.random()*100, y:Math.random()*55}));
-
-cRoom.onclick = function(e){
-  if(sleeping) return;
-  let r = cRoom.getBoundingClientRect();
-  tx = Math.max(40, Math.min(300, (e.clientX - r.left)*(cRoom.width/r.width)));
-  ty = Math.max(125, Math.min(195, (e.clientY - r.top)*(cRoom.height/r.height)));
-};
-
-function walkSleep(){ if(!sleeping){ tx=65; ty=142; sleeping=true; } }
-
-function drawRoom(){
-  ctxR.clearRect(0,0,340,205);
-  let hour = Math.floor(minutes/60), isNight = (hour>=21 || hour<6);
-  let hObj = houses[currentHouse];
-
-  let wg = ctxR.createLinearGradient(0,0,0,115);
-  wg.addColorStop(0, isNight ? '#11141f' : hObj.wall);
-  wg.addColorStop(1, '#1a1f2e');
-  ctxR.fillStyle = wg; ctxR.fillRect(0,0,340,115);
-
-  let fg = ctxR.createLinearGradient(0,115,0,205);
-  fg.addColorStop(0, isNight ? '#21160f' : hObj.floor);
-  fg.addColorStop(1, '#120c08');
-  ctxR.fillStyle = fg; ctxR.fillRect(0,115,340,90);
-
-  // Окно
-  let wx = currentHouse>=2 ? 115 : 140, ww = currentHouse>=2 ? 110 : 70;
-  ctxR.fillStyle = isNight ? '#090d1a' : '#38bdf8'; ctxR.fillRect(wx,16,ww,50);
-  ctxR.save(); ctxR.beginPath(); ctxR.rect(wx,16,ww,50); ctxR.clip();
-  wParts.forEach(p=>{
-    if(seasonIdx===3){ p.y+=0.6; if(p.y>55)p.y=0; ctxR.fillStyle='#fff'; ctxR.fillRect(wx+p.x*(ww/100),16+p.y,2,2); }
-    else if(seasonIdx===2){ p.y+=0.5; if(p.y>55)p.y=0; ctxR.fillStyle='#f97316'; ctxR.fillRect(wx+p.x*(ww/100),16+p.y,3,2); }
-    else if(seasonIdx===0){ p.y+=0.4; if(p.y>55)p.y=0; ctxR.fillStyle='#f472b6'; ctxR.fillRect(wx+p.x*(ww/100),16+p.y,3,2); }
-  });
-  ctxR.restore();
-  ctxR.strokeStyle = '#1e2433'; ctxR.lineWidth = 3; ctxR.strokeRect(wx,16,ww,50);
-
-  // Кнопки YouTube на стене слева
-  if(subs >= 100000){ ctxR.fillStyle = '#e2e8f0'; ctxR.fillRect(25, 28, 16, 12); } // Серебряная
-  if(subs >= 1000000){ ctxR.fillStyle = '#facc15'; ctxR.fillRect(46, 28, 16, 12); } // Золотая
-  if(subs >= 10000000){ ctxR.fillStyle = '#38bdf8'; ctxR.fillRect(67, 28, 16, 12); } // Бриллиантовая
-  if(subs >= 50000000){ ctxR.fillStyle = '#ef4444'; ctxR.fillRect(88, 28, 16, 12); } // Рубиновая
-
-  // Мебель
-  if(furn[0].owned){ ctxR.fillStyle = '#d8b4fe'; ctxR.fillRect(15, 8, 310, 3); }
-  if(furn[2].owned){ ctxR.fillStyle = '#991b1b'; ctxR.fillRect(115, 140, 110, 38); }
-  if(furn[3].owned){ ctxR.fillStyle = '#111'; ctxR.fillRect(250, 22, 44, 26); ctxR.fillStyle = '#38bdf8'; ctxR.fillRect(252, 24, 40, 22); }
-
-  // Кровать
-  ctxR.fillStyle = '#78350f'; ctxR.fillRect(22, 108, 10, 44);
-  ctxR.fillStyle = '#dc2626'; ctxR.fillRect(32, 124, 62, 26);
-  ctxR.fillStyle = '#fff'; ctxR.fillRect(32, 120, 16, 10);
-
-  // Стол и ПК
-  ctxR.fillStyle = '#475569'; ctxR.fillRect(238, 120, 74, 7);
-  ctxR.fillStyle = '#1e293b'; ctxR.fillRect(242, 127, 8, 25); ctxR.fillRect(300, 127, 8, 25);
-  ctxR.fillStyle = '#0f172a'; ctxR.fillRect(255, 92, 34, 22);
-  ctxR.fillStyle = '#38bdf8'; ctxR.fillRect(257, 94, 30, 18);
-  if(furn[1].owned){ ctxR.fillStyle = '#ef4444'; ctxR.fillRect(228, 110, 14, 32); }
-
-  // Персонаж
-  let dist = Math.hypot(tx-px, ty-py);
-  if(dist > 2){ px += ((tx-px)/dist)*2.2; py += ((ty-py)/dist)*2.2; }
-  else if(sleeping){
-    energy = Math.min(100, energy + 0.8); minutes += 4;
-    ctxR.fillStyle = '#fde047'; ctxR.font = 'bold 13px Arial'; ctxR.fillText('Z-z-z...', 52, 104);
-    if(energy >= 100){ sleeping = false; tx = 130; ty = 155; saveGame(); }
-  }
-  if(!sleeping || dist > 2){
-    let bob = dist > 2 ? Math.abs(Math.sin(Date.now()*0.015))*3 : 0;
-    ctxR.fillStyle = 'rgba(0,0,0,0.4)'; ctxR.beginPath(); ctxR.ellipse(px, py+3, 11, 4, 0, 0, 6.28); ctxR.fill();
-    ctxR.fillStyle = '#1e3a8a'; ctxR.fillRect(px-6, py-14-bob, 5, 14); ctxR.fillRect(px+1, py-14-bob, 5, 14);
-    ctxR.fillStyle = '#ef4444'; ctxR.fillRect(px-8, py-30-bob, 16, 17);
-    ctxR.fillStyle = '#fed7aa'; ctxR.fillRect(px-7, py-44-bob, 14, 13);
-  }
-  if(isNight){ ctxR.fillStyle = 'rgba(10,15,35,0.3)'; ctxR.fillRect(0,0,340,205); }
-}
-
-// --- 2. МОНТАЖ И ЖИВАЯ ВЕБКА ---
-const cEdit = document.getElementById('cEdit'), ctxE = cEdit.getContext('2d');
-let editFrame = 0;
-
-function drawWebcam(ctx, x, y, talk){
-  ctx.fillStyle = '#18181b'; ctx.fillRect(x, y, 84, 62);
-  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.strokeRect(x, y, 84, 62);
-  // Комната на фоне вебки
-  ctx.fillStyle = '#2e1065'; ctx.fillRect(x+2, y+2, 80, 58);
-  // Тело и голова персонажа
-  let bob = talk ? Math.abs(Math.sin(Date.now()*0.02))*3 : 0;
-  ctx.fillStyle = '#dc2626'; ctx.fillRect(x+26, y+38-bob, 32, 22);
-  ctx.fillStyle = '#fed7aa'; ctx.fillRect(x+28, y+14-bob, 28, 24);
-  // Наушники
-  ctx.fillStyle = '#38bdf8'; ctx.fillRect(x+24, y+16-bob, 4, 16); ctx.fillRect(x+56, y+16-bob, 4, 16);
-  ctx.fillRect(x+26, y+11-bob, 32, 4);
-  // Глаза и рот (двигается при разговоре)
-  ctx.fillStyle = '#111'; ctx.fillRect(x+34, y+22-bob, 4, 4); ctx.fillRect(x+46, y+22-bob, 4, 4);
-  ctx.fillStyle = '#991b1b';
-  if(talk) ctx.fillRect(x+38, y+30-bob, 8, 5); else ctx.fillRect(x+38, y+31-bob, 8, 2);
-  // Микрофон
-  ctx.fillStyle = '#64748b'; ctx.fillRect(x+14, y+42, 6, 18);
-  ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(x+17, y+38, 6, 0, 6.28); ctx.fill();
-}
-
-function drawEditScene(){
-  let gid = document.getElementById('gameSel').value;
-  let gObj = games.find(x=>x.id===gid) || games[0];
-  ctxE.fillStyle = gObj.col; ctxE.fillRect(0,0,340,165);
-  ctxE.fillStyle = 'rgba(0,0,0,0.35)'; ctxE.fillRect(0,0,340,165);
-
-  if(gid === 'parkour'){
-    ctxE.fillStyle = '#ea580c'; ctxE.fillRect(0,135,340,30);
-    ctxE.fillStyle = '#64748b'; ctxE.fillRect(40,105,60,12); ctxE.fillRect(150,95,60,12);
-    let jx = 60 + (editFrame*20)%200, jy = 85 - Math.abs(Math.sin(editFrame*0.6))*35;
-    ctxE.fillStyle = '#ef4444'; ctxE.fillRect(jx, jy, 14, 20);
-  } else {
-    ctxE.fillStyle = '#fff'; ctxE.font = 'bold 16px Arial';
-    ctxE.fillText(gObj.name, 16, 40);
-    ctxE.font = '12px Arial'; ctxE.fillStyle = '#fde047';
-    ctxE.fillText('Эпичный момент #' + (editFrame+1), 16, 65);
-    let bx = 40 + (editFrame*28)%180;
-    ctxE.fillStyle = '#38bdf8'; ctxE.fillRect(bx, 95, 26, 26);
+  function loadGame() {
+    try {
+      const saved = localStorage.getItem('yt_clicker_v2_1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+        if (!Array.isArray(state.furniture) || state.furniture.length !== 10) {
+          state.furniture = Array(10).fill(false);
+        }
+        // Защита от старых сломанных сохранений с NaN/Infinity
+        if (!isFinite(state.subs) || state.subs < 0) state.subs = 0;
+        if (!isFinite(state.money) || state.money < 0) state.money = 0;
+      }
+    } catch (e) {}
   }
 
-  drawWebcam(ctxE, 248, 8, editFrame % 2 === 1);
-}
+  function saveGame() {
+    try {
+      localStorage.setItem('yt_clicker_v2_1', JSON.stringify(state));
+    } catch (e) {}
+  }
 
-function doCut(){
-  if(prog < 100){
-    if(energy < 4){ alert('Нет энергии! Сходи поспать.'); return; }
-    energy = Math.max(0, energy - 4);
-    editFrame++;
-    drawEditScene();
-    prog = Math.min(100, prog + 16 + currentHouse*4);
-    document.getElementById('pBar').style.width = prog + '%';
-    let btn = document.getElementById('cutBtn');
-    if(prog >= 100){ btn.innerText = '🚀 ВЫПУСТИТЬ ВИДЕО НА YOUTUBE'; btn.className = 'btn btn-g'; }
-    else btn.innerText = '✂️ СМОНТИРОВАТЬ КАДР (' + Math.floor(prog) + '%)';
-  } else {
-    let gid = document.getElementById('gameSel').value;
-    let gObj = games.find(x=>x.id===gid);
-    let totalMult = gObj.mult * prMult * houses[currentHouse].mult * cars[currentCar].mult;
-    // Повышенные просмотры!
-    let baseViews = Math.floor((45 + subs * 0.65) * totalMult * (0.8 + Math.random()*0.6));
-    videos.unshift({
-      title: gObj.name + ' #' + (videos.length+1), col: gObj.col,
-      views: 0, likes: 0, newSubs: 0, target: Math.max(50, baseViews), active: true
+  function resetProgress() {
+    if (confirm('Сбросить весь прогресс и начать с нуля?')) {
+      localStorage.removeItem('yt_clicker_v2_1');
+      location.reload();
+    }
+  }
+
+  function fmtNum(n) {
+    if (!isFinite(n) || isNaN(n)) return '0';
+    if (n < 1000) return Math.floor(n).toString();
+    const suffixes = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp'];
+    const tier = Math.floor(Math.log10(Math.abs(n)) / 3);
+    if (tier < suffixes.length) {
+      const scale = Math.pow(10, tier * 3);
+      const scaled = n / scale;
+      return scaled.toFixed(scaled < 10 ? 2 : 1) + suffixes[tier];
+    }
+    return n.toExponential(2);
+  }
+
+  function fmtBoost(b) {
+    if (!isFinite(b) || isNaN(b)) return 'x1.00';
+    if (b < 1000) return 'x' + b.toFixed(2);
+    return 'x' + fmtNum(b);
+  }
+
+  // СБАЛАНСИРОВАННЫЙ РАСЧЁТ БУСТА ВИДЕО (без взрывного экспоненциального роста)
+  function getVideoBoost() {
+    // 1. Оборудование даёт линейно-прогрессивный вклад, а не экспоненциальное перемножение в 100 степень
+    const gearBonus = (state.gear.mic * 0.30) + (state.gear.pc * 0.45) + (state.gear.edit * 0.60);
+    // 2. Вебка даёт плоский бонус к множителю + эмоциям
+    const camBonus = WEBCAM_TIERS[state.webcamLvl] ? WEBCAM_TIERS[state.webcamLvl].bonus : 0;
+    // 3. Мебель даёт по +0.15 за каждый предмет (макс +1.50)
+    const furnCount = state.furniture.filter(Boolean).length;
+    const furnBonus = furnCount * 0.15;
+    // 4. Пиар даёт +0.35 за уровень (макс +7.00 на 20 ур.)
+    const prBonus = state.prLvl * 0.35;
+    // 5. ТГ-канал даёт плавный логарифмический бонус (до +2.50)
+    const tgBonus = state.tgSubs > 0 ? Math.min(2.5, Math.log10(state.tgSubs + 1) * 0.35) : 0;
+
+    let totalMult = 1 + gearBonus + camBonus + furnBonus + prBonus + tgBonus;
+
+    // 6. Временный бонус от розыгрыша в ТГ (x1.35)
+    if (state.giveawayVideosLeft > 0) {
+      totalMult *= 1.35;
+    }
+    // 7. Временный бонус после удачного стрима (+25%)
+    if (state.streamTempBoost > 0) {
+      totalMult *= 1.25;
+    }
+
+    return totalMult;
+  }
+
+  function getEstimatedReward() {
+    const boost = getVideoBoost();
+    // Базовый доход растёт плавно от текущих подписчиков (чтобы был прогресс до 340M, но без улёта в e+100)
+    const audienceFactor = 1 + Math.pow(state.subs, 0.42) * 0.18;
+    const isTrend = TRENDS[state.trendIdx].genre === state.genre;
+    const trendMult = isTrend ? 3 : 1;
+    const formatMult = state.format === 'shorts' ? 0.45 : 1.0;
+
+    const estSubs = Math.max(5, Math.floor(12 * audienceFactor * boost * trendMult * formatMult));
+    const estMoney = Math.max(3, Math.floor(6 * audienceFactor * boost * trendMult * formatMult));
+    return { estSubs, estMoney, isTrend };
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function setFormat(fmt) {
+    state.format = fmt;
+    state.clicks = 0;
+    document.getElementById('fmt-long').classList.toggle('active', fmt === 'long');
+    document.getElementById('fmt-shorts').classList.toggle('active', fmt === 'shorts');
+    updateUI();
+  }
+
+  function setGenre(g) {
+    state.genre = g;
+    Object.keys(GENRES).forEach(k => {
+      document.getElementById('g-' + k).classList.toggle('active', k === g);
     });
-    prog = 0; document.getElementById('pBar').style.width = '0%';
-    let btn = document.getElementById('cutBtn');
-    btn.innerText = '✂️ СМОНТИРОВАТЬ КАДР (0%)'; btn.className = 'btn btn-b';
-    addYtComm(); renderYt(); saveGame(); go('yt');
+    updateUI();
   }
-}
 
-// --- 3. СТРИМ С ВЫБОРОМ ИГР И ЧАСТЫМИ ДОНАТАМИ ---
-const cStream = document.getElementById('cStream'), ctxS = cStream.getContext('2d');
-let streaming = false, runY = 95, runVy = 0, obsX = 340, streamScore = 0, activeHaters = 0, talkTick = 0;
-
-function hireMod(){
-  if(hasMod || money < 150) return;
-  money -= 150; hasMod = true; updateModBtn(); saveGame();
-}
-
-function updateModBtn(){
-  let btn = document.getElementById('modBtn');
-  if(hasMod){ btn.innerText = '🛡️ Модер'; btn.disabled = true; btn.className = 'btn btn-g'; }
-}
-
-function toggleStream(){
-  if(!streaming && energy < 10){ alert('Мало энергии для стрима!'); return; }
-  streaming = !streaming;
-  let btn = document.getElementById('stBtn');
-  btn.innerText = streaming ? '⏹️ ЗАКОНЧИТЬ' : '🔴 НАЧАТЬ СТРИМ';
-  btn.className = streaming ? 'btn btn-p' : 'btn btn-r';
-  if(streaming){
-    activeHaters = 0;
-    let gName = games.find(x=>x.id===document.getElementById('stGameSel').value).name;
-    document.getElementById('stChat').innerHTML = '';
-    addStreamMsg('Система', 'Стрим по игре «' + gName + '» запущен!', 'norm');
+  function animateWebcamReaction() {
+    if (state.webcamLvl === 0) return;
+    const face = document.getElementById('webcam-emoji');
+    const faces = ['😮', '🤩', '🔥', '😎', '🤯', '😄'];
+    face.textContent = faces[Math.floor(Math.random() * faces.length)];
+    face.style.transform = 'scale(1.22)';
+    clearTimeout(window._camTimer);
+    window._camTimer = setTimeout(() => {
+      face.textContent = '🙂';
+      face.style.transform = 'scale(1)';
+    }, 350);
   }
-}
 
-function jumpRunner(){ if(streaming && runY >= 95){ runVy = -11; streamScore++; } }
-function sayChat(){ if(streaming){ addStreamMsg(chName, 'Спасибо за донаты и лайки чат!', 'norm'); streamScore += 3; talkTick = 25; } }
+  function clickShoot() {
+    const needed = state.format === 'long' ? 10 : 3;
+    state.clicks++;
+    animateWebcamReaction();
 
-function banHater(b){
-  b.parentElement.innerHTML = '<span style="color:#6b7280;font-style:italic">🔨 Хейтер забанен!</span>';
-  activeHaters = Math.max(0, activeHaters - 1); streamScore += 4;
-}
+    if (state.clicks >= needed) {
+      state.clicks = 0;
+      const { estSubs, estMoney, isTrend } = getEstimatedReward();
+      let finalSubs = estSubs;
+      let finalMoney = estMoney;
+      let viralMsg = '';
 
-function addStreamMsg(nick, txt, type){
-  let box = document.getElementById('stChat'), div = document.createElement('div');
-  if(type === 'don') div.innerHTML = `<span style="color:#facc15;font-weight:bold">💰 ${nick}: ${txt}</span>`;
-  else if(type === 'hater'){
-    if(hasMod) div.innerHTML = `<span style="color:#4ade80;font-size:10px">🛡️ Модер забанил <b>${nick}</b></span>`;
-    else {
-      activeHaters++; div.className = 'hater';
-      div.innerHTML = `<span>🤬 <b>${nick}:</b> ${txt}</span><button class="ban" onclick="banHater(this)">БАН</button>`;
+      // Shorts имеют 22% шанс залететь в рекомендации (x2.5)
+      if (state.format === 'shorts' && Math.random() < 0.22) {
+        finalSubs = Math.floor(finalSubs * 2.5);
+        finalMoney = Math.floor(finalMoney * 2.5);
+        viralMsg = ' 🚀 ЗАЛЁТ В РЕКИ!';
+      }
+
+      if (state.giveawayVideosLeft > 0) state.giveawayVideosLeft--;
+      if (state.streamTempBoost > 0) state.streamTempBoost--;
+
+      state.subs += finalSubs;
+      state.money += finalMoney;
+
+      // При наличии вебки зрители чаще подписываются и на ТГ
+      if (state.webcamLvl > 0) {
+        state.tgSubs += Math.max(1, Math.floor(finalSubs * 0.015 * state.webcamLvl));
+      }
+
+      showToast(`+${fmtNum(finalSubs)} сабов • +$${fmtNum(finalMoney)}${isTrend ? ' (Тренд x3)' : ''}${viralMsg}`);
+      saveGame();
     }
-  } else div.innerHTML = `<b style="color:#60a5fa">${nick}:</b> ${txt}`;
-  box.prepend(div);
-  if(box.children.length > 25) box.lastChild.remove();
-}
-
-function updateStream(){
-  let gid = document.getElementById('stGameSel').value;
-  let gObj = games.find(x=>x.id===gid) || games[0];
-  ctxS.fillStyle = '#111827'; ctxS.fillRect(0,0,340,145);
-  ctxS.fillStyle = gObj.col; ctxS.fillRect(0,120,340,25);
-
-  if(streaming){
-    energy = Math.max(0, energy - 0.03);
-    if(energy <= 0){ toggleStream(); alert('Ты уснул на стриме!'); return; }
-    if(talkTick > 0) talkTick--;
-
-    runY += runVy;
-    if(runY < 95) runVy += 0.8; else { runY = 95; runVy = 0; }
-    obsX -= 4;
-    if(obsX < -20){ obsX = 340 + Math.random()*70; streamScore++; }
-    if(obsX < 65 && obsX > 35 && runY > 77){ obsX = 340; streamScore = Math.max(0, streamScore-2); }
-
-    if(Math.random() < 0.035) addStreamMsg(ruNicks[Math.floor(Math.random()*ruNicks.length)], ruTexts[Math.floor(Math.random()*ruTexts.length)], 'norm');
-    if(Math.random() < 0.014) addStreamMsg(haterNicks[Math.floor(Math.random()*haterNicks.length)], haterTexts[Math.floor(Math.random()*haterTexts.length)], 'hater');
-    if(activeHaters > 0 && Math.random() < 0.02 * activeHaters) subs = Math.max(0, subs - 1);
-
-    // Частые донаты!
-    if(activeHaters < 2 && Math.random() < 0.018){
-      let nick = ruNicks[Math.floor(Math.random()*ruNicks.length)];
-      let sum = Math.floor((3 + Math.random()*15) * gObj.mult * (1 + streamScore*0.03) * (1 + subs*0.0005));
-      money += sum; talkTick = 30;
-      let dTxt = donTexts[Math.floor(Math.random()*donTexts.length)];
-      addStreamMsg(nick + ' (' + sum + '$)', dTxt, 'don');
-      let al = document.getElementById('donAl');
-      al.style.display = 'block'; al.innerText = '💰 ДОНАТ ' + sum + '$ от ' + nick + ': ' + dTxt;
-      setTimeout(()=>{ al.style.display = 'none'; }, 3000);
-    }
+    updateUI();
   }
 
-  ctxS.fillStyle = '#38bdf8'; ctxS.fillRect(45, runY, 20, 25);
-  ctxS.fillStyle = '#ef4444'; ctxS.fillRect(obsX, 100, 18, 20);
-  drawWebcam(ctxS, 248, 8, talkTick > 0);
-
-  if(!streaming){
-    ctxS.fillStyle = 'rgba(0,0,0,0.65)'; ctxS.fillRect(0,0,340,145);
-    ctxS.fillStyle = '#fff'; ctxS.font = 'bold 14px Arial'; ctxS.fillText('Нажми «Начать стрим»', 85, 78);
+  // TELEGRAM ACTIONS
+  function recordCircle() {
+    const camBonus = 1 + state.webcamLvl * 0.5;
+    const gain = Math.max(3, Math.floor((5 + Math.sqrt(state.subs) * 0.25) * camBonus));
+    state.tgSubs += gain;
+    showToast(`🔵 Кружочек записан! +${fmtNum(gain)} сабов в ТГ`);
+    saveGame();
+    updateUI();
   }
-}
 
-// --- 4. КАНАЛ И 5. ТАБЛИЦЫ ЛИДЕРОВ ---
-function addYtComm(){
-  ytComments.unshift({n:ruNicks[Math.floor(Math.random()*ruNicks.length)], t:ruTexts[Math.floor(Math.random()*ruTexts.length)]});
-  if(ytComments.length > 15) ytComments.pop();
-}
-
-function renderYt(){
-  document.getElementById('chName').innerText = chName;
-  document.getElementById('chAva').innerText = chEmoji;
-  document.getElementById('ytSubs').innerText = fmt(subs);
-  let vl = document.getElementById('vList');
-  vl.innerHTML = videos.length ? '' : '<div style="font-size:11px;color:#666">Пока нет видео...</div>';
-  videos.forEach(v=>{
-    vl.innerHTML += `<div class="v-card"><div class="thumb" style="background:${v.col}">🎬</div>
-      <div style="font-size:11px;flex:1"><div style="font-weight:bold">${v.title}</div>
-      <div style="color:#9ca3af">👁️ <b>${fmt(v.views)}</b> • 👍 <b>${fmt(v.likes)}</b> • 👥 +<b>${fmt(v.newSubs)}</b></div></div></div>`;
-  });
-  let yc = document.getElementById('ytChat'); yc.innerHTML = '';
-  ytComments.forEach(c=>{ yc.innerHTML += `<div><b style="color:#60a5fa">${c.n}:</b> ${c.t}</div>`; });
-}
-
-function renderLeaderboards(){
-  // 1. Мировой топ
-  let wList = [...famousYoutubers, {name:'⭐ ' + chName + ' (ВЫ)', subs:Math.floor(subs), me:true}];
-  wList.sort((a,b)=>b.subs - a.subs);
-  let wBox = document.getElementById('worldTop'); wBox.innerHTML = '';
-  wList.forEach((p,idx)=>{
-    wBox.innerHTML += `<div class="lb-row ${p.me?'lb-me':''}"><span>#${idx+1} ${p.name}</span><b>${fmt(p.subs)} сабов</b></div>`;
-  });
-
-  // 2. Рейтинг игроков
-  let pList = [...onlineRivals, {name:'⭐ ' + chName + ' (ВЫ)', subs:Math.floor(subs), me:true}];
-  pList.sort((a,b)=>b.subs - a.subs);
-  let pBox = document.getElementById('playerTop'); pBox.innerHTML = '';
-  pList.forEach((p,idx)=>{
-    pBox.innerHTML += `<div class="lb-row ${p.me?'lb-me':''}"><span>#${idx+1} ${p.name}</span><b>${fmt(p.subs)} сабов</b></div>`;
-  });
-}
-
-// --- 6. ПОКУПКИ И ОБНОВЛЕНИЕ ---
-function buyHouse(id){ if(currentHouse<id && money>=houses[id].cost){ money-=houses[id].cost; currentHouse=id; renderAllShops(); saveGame(); } }
-function buyCar(id){ if(currentCar<id && money>=cars[id].cost){ money-=cars[id].cost; currentCar=id; renderAllShops(); saveGame(); } }
-function buyPr(i){ let p=prOptions[i]; if(money>=p.cost){ money-=p.cost; prMult+=p.boost; subs+=p.subs; p.cost=Math.floor(p.cost*1.7); renderAllShops(); saveGame(); } }
-function buyGame(i){ let g=games[i]; if(!g.owned && money>=g.cost){ money-=g.cost; g.owned=true; renderAllShops(); updateSelects(); saveGame(); } }
-function buyFurn(i){ let f=furn[i]; if(!f.owned && money>=f.cost){ money-=f.cost; f.owned=true; renderAllShops(); saveGame(); } }
-
-function buyMerch(){
-  if(merchOwned || money < 400) return;
-  let inp = document.getElementById('merchInp').value.trim();
-  if(!inp){ alert('Введи название бренда!'); return; }
-  money -= 400; merchOwned = true; merchName = inp; updateMerchUI(); saveGame();
-}
-
-function updateMerchUI(){
-  if(merchOwned){
-    document.getElementById('merchInp').value = merchName; document.getElementById('merchInp').disabled = true;
-    document.getElementById('merchBtn').disabled = true; document.getElementById('merchBtn').innerText = 'Открыт!';
-    document.getElementById('merchStat').innerText = '🔥 Бренд «' + merchName + '» приносит пассивный доход!';
+  function runGiveaway() {
+    const cost = Math.max(500, Math.floor(state.money * 0.15));
+    if (state.money < cost) {
+      showToast(`Нужно $${fmtNum(cost)} для розыгрыша!`);
+      return;
+    }
+    state.money -= cost;
+    state.giveawayVideosLeft = 3;
+    state.tgSubs += Math.max(25, Math.floor(50 + Math.sqrt(state.subs) * 0.8));
+    showToast('🎁 Розыгрыш запущен! Буст x1.35 на 3 видео!');
+    saveGame();
+    updateUI();
   }
-}
 
-function updateSelects(){
-  let s1 = document.getElementById('gameSel'), s2 = document.getElementById('stGameSel');
-  let v1 = s1.value, v2 = s2.value;
-  s1.innerHTML = ''; s2.innerHTML = '';
-  games.forEach(g=>{
-    if(g.owned){
-      let opt = `<option value="${g.id}">${g.name} (x${g.mult})</option>`;
-      s1.innerHTML += opt; s2.innerHTML += opt;
+  // UPGRADES
+  function buyWebcam() {
+    const nextLvl = state.webcamLvl + 1;
+    if (nextLvl >= WEBCAM_TIERS.length) return;
+    const item = WEBCAM_TIERS[nextLvl];
+    if (state.money < item.cost) return;
+    state.money -= item.cost;
+    state.webcamLvl = nextLvl;
+    showToast(`📷 Куплена ${item.name}!`);
+    saveGame();
+    updateUI();
+  }
+
+  function buyGear(id) {
+    const item = GEAR_ITEMS.find(x => x.id === id);
+    const lvl = state.gear[id];
+    if (lvl >= item.max) return;
+    const cost = Math.floor(item.baseCost * Math.pow(item.mult, lvl));
+    if (state.money < cost) return;
+    state.money -= cost;
+    state.gear[id]++;
+    saveGame();
+    updateUI();
+  }
+
+  function buyFurniture(idx) {
+    if (state.furniture[idx]) return;
+    const cost = Math.floor(300 * Math.pow(2.1, idx));
+    if (state.money < cost) return;
+    state.money -= cost;
+    state.furniture[idx] = true;
+    showToast(`🛋️ Куплено: ${FURNITURE_NAMES[idx]}`);
+    saveGame();
+    updateUI();
+  }
+
+  function buyPR() {
+    const furnDone = state.furniture.every(Boolean);
+    if (!furnDone || state.prLvl >= 20) return;
+    const cost = Math.floor(50000 * Math.pow(1.55, state.prLvl));
+    if (state.money < cost) return;
+    state.money -= cost;
+    state.prLvl++;
+    showToast(`📢 Пиар прокачан до ${state.prLvl} ур.!`);
+    saveGame();
+    updateUI();
+  }
+
+  // STREAM MINIGAME
+  function startStream() {
+    if (state.streamCooldown > 0) return;
+    const modal = document.getElementById('stream-modal');
+    const area = document.getElementById('sm-area');
+    const title = document.getElementById('sm-title');
+    const hint = document.getElementById('sm-hint');
+    const scoreEl = document.getElementById('sm-score');
+    const timeEl = document.getElementById('sm-time');
+
+    modal.classList.add('open');
+    area.innerHTML = '';
+    let score = 0;
+    let timeLeft = 8;
+    scoreEl.textContent = 'Очки: 0';
+    timeEl.textContent = 'Осталось: 8с';
+
+    const g = state.genre;
+    title.textContent = `🔴 Стрим: ${GENRES[g].icon} ${GENRES[g].name}`;
+
+    let gameInterval, spawnInterval;
+
+    if (g === 'shooter') {
+      hint.textContent = 'Нажимай на мишени как можно быстрее!';
+      const spawnTarget = () => {
+        area.innerHTML = '';
+        const t = document.createElement('div');
+        t.className = 'target';
+        t.textContent = '🎯';
+        t.style.left = Math.floor(10 + Math.random() * 250) + 'px';
+        t.style.top = Math.floor(10 + Math.random() * 140) + 'px';
+        t.onclick = () => {
+          score++;
+          scoreEl.textContent = 'Очки: ' + score;
+          spawnTarget();
+        };
+        area.appendChild(t);
+      };
+      spawnTarget();
+    } else if (g === 'racing') {
+      hint.textContent = 'Жми на газ! Удерживай скорость!';
+      area.innerHTML = `<div style="padding-top:40px;"><div style="font-size:42px;" id="car-icon">🏎️</div><button class="btn btn-gold" style="width:180px; margin:16px auto 0;" id="gas-btn">🔥 ГАЗ!</button></div>`;
+      document.getElementById('gas-btn').onclick = () => {
+        score++;
+        scoreEl.textContent = 'Очки: ' + score;
+        const car = document.getElementById('car-icon');
+        car.style.transform = `translateX(${(score % 5) * 6 - 12}px)`;
+      };
+    } else if (g === 'parkour') {
+      hint.textContent = 'Нажимай на экран, чтобы перепрыгивать блоки!';
+      area.innerHTML = `<div class="runner-player" id="p-runner">🏃</div><div class="runner-obs" id="p-obs">🧱</div>`;
+      let jumping = false;
+      let obsX = 340;
+      area.onclick = () => {
+        if (jumping) return;
+        jumping = true;
+        document.getElementById('p-runner').style.bottom = '85px';
+        setTimeout(() => {
+          const r = document.getElementById('p-runner');
+          if (r) r.style.bottom = '16px';
+          jumping = false;
+        }, 420);
+      };
+      spawnInterval = setInterval(() => {
+        obsX -= 12;
+        const obs = document.getElementById('p-obs');
+        if (!obs) return;
+        if (obsX < -30) {
+          obsX = 340;
+          score++;
+          scoreEl.textContent = 'Очки: ' + score;
+        }
+        obs.style.left = obsX + 'px';
+      }, 40);
+    } else {
+      hint.textContent = 'Нажимай на мяч, чтобы забить гол вратарю!';
+      area.innerHTML = `<div class="goal-keeper" id="gk">🧤</div><div class="ball" id="f-ball">⚽</div>`;
+      let gkLeft = 50;
+      let dir = 4;
+      spawnInterval = setInterval(() => {
+        gkLeft += dir;
+        if (gkLeft > 80 || gkLeft < 20) dir *= -1;
+        const gk = document.getElementById('gk');
+        if (gk) gk.style.left = gkLeft + '%';
+      }, 40);
+      document.getElementById('f-ball').onclick = () => {
+        const b = document.getElementById('f-ball');
+        b.style.bottom = '145px';
+        if (Math.abs(gkLeft - 50) > 14) {
+          score++;
+          scoreEl.textContent = 'Голы: ' + score;
+        }
+        setTimeout(() => { if (b) b.style.bottom = '16px'; }, 240);
+      };
     }
-  });
-  if(v1) s1.value = v1;
-  if(v2) s2.value = v2;
-}
 
-function renderAllShops(){
-  // Кнопки Ютуба
-  document.getElementById('plqBox').innerHTML = `
-    <span class="plq ${subs>=100000?'on':''}">🥈 100K</span>
-    <span class="plq ${subs>=1000000?'on':''}">🥇 1M</span>
-    <span class="plq ${subs>=10000000?'on':''}">💎 10M</span>
-    <span class="plq ${subs>=50000000?'on':''}">🛑 50M</span>`;
+    gameInterval = setInterval(() => {
+      timeLeft--;
+      timeEl.textContent = 'Осталось: ' + timeLeft + 'с';
+      if (timeLeft <= 0) {
+        clearInterval(gameInterval);
+        clearInterval(spawnInterval);
+        modal.classList.remove('open');
+        finishStream(score);
+      }
+    }, 1000);
+  }
 
-  let cL = document.getElementById('carList'); cL.innerHTML = '';
-  cars.forEach(c=>{ if(c.id>0){ let ow=currentCar>=c.id; cL.innerHTML += `<div class="row" style="font-size:11px;background:#222630;padding:5px;border-radius:5px"><span><b>${c.name}</b> (x${c.mult})</span><button class="btn btn-b" style="padding:4px 8px;font-size:10px" ${ow||money<c.cost?'disabled':''} onclick="buyCar(${c.id})">${ow?'В гараже':c.cost+'$'}</button></div>`; }});
+  function finishStream(score) {
+    const { estSubs, estMoney } = getEstimatedReward();
+    const mult = Math.max(0.5, score * 0.25);
+    const camBonus = 1 + state.webcamLvl * 0.25;
+    const gainSubs = Math.floor(estSubs * mult * camBonus);
+    const gainMoney = Math.floor(estMoney * mult * camBonus);
 
-  let hL = document.getElementById('houseList'); hL.innerHTML = '';
-  houses.forEach(h=>{ if(h.id>0){ let ow=currentHouse>=h.id; hL.innerHTML += `<div class="row" style="font-size:11px;background:#222630;padding:5px;border-radius:5px"><span><b>${h.name}</b> (x${h.mult})</span><button class="btn btn-p" style="padding:4px 8px;font-size:10px" ${ow||money<h.cost?'disabled':''} onclick="buyHouse(${h.id})">${ow?'Куплено':h.cost+'$'}</button></div>`; }});
+    state.subs += gainSubs;
+    state.money += gainMoney;
+    state.streamTempBoost = 2; // Буст +25% на 2 следующих видео
+    state.streamCooldown = 15;
 
-  let pL = document.getElementById('prList'); pL.innerHTML = '';
-  prOptions.forEach((p,i)=>{ pL.innerHTML += `<div class="row" style="font-size:11px;background:#222630;padding:5px;border-radius:5px"><span><b>${p.name}</b> (+${p.subs} сабов)</span><button class="btn btn-p" style="padding:4px 8px;font-size:10px" ${money<p.cost?'disabled':''} onclick="buyPr(${i})">${p.cost}$</button></div>`; });
+    showToast(`🔴 Стрим окончен! +${fmtNum(gainSubs)} сабов, +$${fmtNum(gainMoney)} и буст!`);
+    saveGame();
+    updateUI();
+  }
 
-  let sL = document.getElementById('shopList'); sL.innerHTML = '';
-  games.forEach((g,i)=>{ if(!g.owned){ sL.innerHTML += `<div class="row" style="font-size:11px;background:#222630;padding:5px;border-radius:5px"><span><b>${g.name}</b> (x${g.mult})</span><button class="btn btn-b" style="padding:4px 8px;font-size:10px" ${money<g.cost?'disabled':''} onclick="buyGame(${i})">${g.cost}$</button></div>`; }});
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
 
-  let fL = document.getElementById('furnList'); fL.innerHTML = '';
-  furn.forEach((f,i)=>{ fL.innerHTML += `<div class="row" style="font-size:11px;background:#222630;padding:5px;border-radius:5px"><span>${f.name}</span><button class="btn btn-g" style="padding:4px 8px;font-size:10px" ${f.owned||money<f.cost?'disabled':''} onclick="buyFurn(${i})">${f.owned?'Куплено':f.cost+'$'}</button></div>`; });
-}
+  function updateUI() {
+    document.getElementById('ui-subs').textContent = fmtNum(state.subs);
+    document.getElementById('ui-money').textContent = '$' + fmtNum(state.money);
+    document.getElementById('ui-boost').textContent = fmtBoost(getVideoBoost());
 
-let saveTick = 0;
-setInterval(()=>{
-  minutes += 2;
-  if(minutes >= 1440){ minutes = 0; day++; if((day-1)%7===0) seasonIdx = (seasonIdx+1)%4; }
-  let hh = String(Math.floor(minutes/60)).padStart(2,'0'), mm = String(minutes%60).padStart(2,'0');
-  document.getElementById('hTime').innerText = `🕒 ${hh}:${mm}`;
-  document.getElementById('hHouse').innerText = houses[currentHouse].name;
-  document.getElementById('hCar').innerText = cars[currentCar].name;
-  document.getElementById('hSeason').innerText = seasons[seasonIdx];
+    const pct = Math.min(100, (state.subs / GOAL_SUBS) * 100);
+    document.getElementById('ui-goal-pct').textContent = pct.toFixed(2) + '%';
+    document.getElementById('ui-goal-fill').style.width = pct + '%';
 
-  let needYt = false;
-  videos.forEach(v=>{
-    if(v.active){
-      let step = Math.max(1, v.target * 0.06);
-      v.views += step; v.likes += step * 0.15;
-      let sg = step * 0.12; v.newSubs += sg; subs += sg;
-      money += step * 0.1;
-      if(Math.random() < 0.2) addYtComm();
-      if(v.views >= v.target) v.active = false;
-      needYt = true;
+    document.getElementById('ui-trend-text').textContent = TRENDS[state.trendIdx].text;
+
+    const needed = state.format === 'long' ? 10 : 3;
+    document.getElementById('ui-shoot-text').textContent = `СНЯТЬ (${state.clicks}/${needed})`;
+
+    const { estSubs, estMoney } = getEstimatedReward();
+    document.getElementById('ui-est-reward').textContent = `Прогноз: +${fmtNum(estSubs)} сабов • +$${fmtNum(estMoney)}`;
+
+    // Webcam UI
+    const camWidget = document.getElementById('webcam-widget');
+    const lockedView = document.getElementById('webcam-locked-view');
+    const activeView = document.getElementById('webcam-active-view');
+    const camTag = document.getElementById('ui-webcam-bonus-tag');
+
+    if (state.webcamLvl === 0) {
+      camWidget.classList.remove('active-cam');
+      lockedView.style.display = 'block';
+      activeView.style.display = 'none';
+      camTag.textContent = 'Вебка: не куплена';
+      camTag.style.color = 'var(--muted)';
+    } else {
+      const tier = WEBCAM_TIERS[state.webcamLvl];
+      camWidget.classList.add('active-cam');
+      lockedView.style.display = 'none';
+      activeView.style.display = 'block';
+      document.getElementById('webcam-lvl-label').textContent = tier.res;
+      camTag.textContent = `📷 ${tier.res} (+${Math.round(tier.bonus * 100)}%)`;
+      camTag.style.color = 'var(--green)';
     }
-  });
 
-  // Соперники в рейтинге понемногу растут
-  onlineRivals.forEach(r=>{ if(Math.random()<0.3) r.subs += Math.floor(1 + r.subs*0.002); });
+    // Stream button
+    const sBtn = document.getElementById('btn-stream');
+    if (state.streamCooldown > 0) {
+      sBtn.disabled = true;
+      sBtn.textContent = `⏳ Перезарядка стрима (${state.streamCooldown}с)`;
+    } else {
+      sBtn.disabled = false;
+      sBtn.textContent = `🔴 Начать стрим (${GENRES[state.genre].name})`;
+    }
 
-  if(merchOwned) money += 0.4 + subs * 0.004;
+    // Telegram UI
+    document.getElementById('ui-tg-subs').textContent = fmtNum(state.tgSubs) + ' сабов в ТГ';
+    const tgBonusPct = state.tgSubs > 0 ? Math.min(250, Math.round(Math.log10(state.tgSubs + 1) * 35)) : 0;
+    document.getElementById('ui-tg-bonus-info').innerHTML = `Аудитория в ТГ даёт постоянный бонус к бусту видео: <b>+${tgBonusPct}%</b>`;
+    const gCost = Math.max(500, Math.floor(state.money * 0.15));
+    const gBtn = document.getElementById('btn-giveaway');
+    gBtn.textContent = `🎁 Розыгрыш ($${fmtNum(gCost)}) — Буст x1.35 на 3 видео`;
+    gBtn.disabled = state.money < gCost;
+    document.getElementById('ui-giveaway-status').textContent = state.giveawayVideosLeft > 0
+      ? `⚡ Активен буст от розыгрыша: осталось ${state.giveawayVideosLeft} видео`
+      : '';
 
-  document.getElementById('hMoney').innerText = fmt(money);
-  document.getElementById('hSubs').innerText = fmt(subs);
-  document.getElementById('hEn').innerText = Math.floor(energy);
+    // Shop: Webcam + Gear
+    let gearHTML = '';
+    if (state.webcamLvl + 1 < WEBCAM_TIERS.length) {
+      const nextCam = WEBCAM_TIERS[state.webcamLvl + 1];
+      const afford = state.money >= nextCam.cost;
+      gearHTML += `
+        <div class="upg-item" style="border-color: rgba(255,0,51,0.4);">
+          <div class="upg-info">
+            <h4>📷 ${nextCam.name} (Ур. ${state.webcamLvl + 1}/4)</h4>
+            <p>Открывает/улучшает вебку в студии (+${Math.round(nextCam.bonus * 100)}% к бусту и доп. сабы в ТГ)</p>
+          </div>
+          <button class="upg-buy ${afford ? 'can-afford' : ''}" ${afford ? '' : 'disabled'} onclick="buyWebcam()">$${fmtNum(nextCam.cost)}</button>
+        </div>`;
+    } else {
+      gearHTML += `
+        <div class="upg-item" style="border-color: var(--green);">
+          <div class="upg-info">
+            <h4>📷 Кинокамера RED 8K (Максимум)</h4>
+            <p>Максимальное качество вебки в студии (+250% к бусту)</p>
+          </div>
+          <button class="upg-buy" disabled>МАКС</button>
+        </div>`;
+    }
 
-  if(needYt) renderYt();
-  renderAllShops();
-  saveTick++; if(saveTick>=6){ saveTick=0; saveGame(); }
-}, 500);
+    GEAR_ITEMS.forEach(item => {
+      const lvl = state.gear[item.id];
+      const isMax = lvl >= item.max;
+      const cost = Math.floor(item.baseCost * Math.pow(item.mult, lvl));
+      const afford = !isMax && state.money >= cost;
+      gearHTML += `
+        <div class="upg-item">
+          <div class="upg-info">
+            <h4>${item.name} (Ур. ${lvl}/${item.max})</h4>
+            <p>${item.desc}</p>
+          </div>
+          <button class="upg-buy ${afford ? 'can-afford' : ''}" ${afford ? '' : 'disabled'} onclick="buyGear('${item.id}')">${isMax ? 'МАКС' : '$' + fmtNum(cost)}</button>
+        </div>`;
+    });
+    document.getElementById('list-gear').innerHTML = gearHTML;
 
-function loop(){ drawRoom(); updateStream(); requestAnimationFrame(loop); }
+    // Shop: Furniture
+    const furnBought = state.furniture.filter(Boolean).length;
+    document.getElementById('ui-furn-count').textContent = `${furnBought}/10`;
+    let furnHTML = '';
+    FURNITURE_NAMES.forEach((fname, idx) => {
+      const bought = state.furniture[idx];
+      const cost = Math.floor(300 * Math.pow(2.1, idx));
+      const afford = !bought && state.money >= cost;
+      furnHTML += `
+        <div class="upg-item">
+          <div class="upg-info">
+            <h4>${fname}</h4>
+            <p>+15% к бусту видео</p>
+          </div>
+          <button class="upg-buy ${afford ? 'can-afford' : ''}" ${bought || !afford ? 'disabled' : ''} onclick="buyFurniture(${idx})">${bought ? 'Куплено' : '$' + fmtNum(cost)}</button>
+        </div>`;
+    });
+    document.getElementById('list-furniture').innerHTML = furnHTML;
 
-updateSelects(); updateModBtn(); updateMerchUI(); drawEditScene(); renderAllShops(); renderYt(); loop();
+    // Shop: PR
+    const furnDone = state.furniture.every(Boolean);
+    const prMax = state.prLvl >= 20;
+    const prCost = Math.floor(50000 * Math.pow(1.55, state.prLvl));
+    const prAfford = furnDone && !prMax && state.money >= prCost;
+    let prBtnText = !furnDone ? 'Нужна мебель 10/10' : (prMax ? 'МАКС (20)' : '$' + fmtNum(prCost));
+    document.getElementById('list-pr').innerHTML = `
+      <div class="upg-item">
+        <div class="upg-info">
+          <h4>Рекламная кампания (Ур. ${state.prLvl}/20)</h4>
+          <p>+35% к бусту видео за уровень</p>
+        </div>
+        <button class="upg-buy ${prAfford ? 'can-afford' : ''}" ${prAfford ? '' : 'disabled'} onclick="buyPR()">${prBtnText}</button>
+      </div>`;
+  }
+
+  // Timers
+  setInterval(() => {
+    if (state.streamCooldown > 0) {
+      state.streamCooldown--;
+      updateUI();
+    }
+  }, 1000);
+
+  setInterval(() => {
+    state.trendIdx = (state.trendIdx + 1) % TRENDS.length;
+    updateUI();
+  }, 45000);
+
+  loadGame();
+  updateUI();
 </script>
 </body>
 </html>
